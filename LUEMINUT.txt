@@ -1,0 +1,59 @@
+TA-laskin V1 (offline-verkkosovellus) – asennus iPhoneen
+
+Sivut: Kartta, PP, TJ, Kolmio, Viestintä ja Asetukset. Sovellus avautuu Kartta-sivulle.
+Sovellus ei käytä verkkoa laskennassa. Verkkoyhteys tarvitaan asennuksessa ja karttojen tallennuksessa.
+
+ASENNUS
+1. Sovelluksella on GitHubissa oma repositorio "ta-laskin-v1" ja oma osoite: https://pla1980.github.io/ta-laskin-v1/
+   (repositoriossa Settings -> Pages -> Source: "Deploy from a branch", haara main, kansio / (root)).
+2. Avaa osoite iPhonen Safarissa -> Jaa-painike -> "Lisää Koti-valikkoon". Kuvakkeessa lukee TA-laskin V1.
+3. Avaa sovellus kerran Koti-valikosta verkon ollessa päällä (tiedostot tallentuvat välimuistiin).
+4. Testaa: laita lentotila päälle ja avaa sovellus Koti-valikosta. Sen pitää toimia.
+Repositorioon kuuluvat tiedostot: index.html, sw.js, manifest.webmanifest, icon-192.png ja icon-512.png.
+
+TIEDOT
+- Tiedot (paikkapisteet, sijainnit, TA-kolmion arvot, kartan alue, viestiloki ja asetukset) tallentuvat vain tähän puhelimeen ja
+  vain tähän sovellukseen. Sovelluksella on myös omat tallennetut kartat ja oma MML API-avain.
+- Varmuuskopio: Asetukset -> Varmuuskopio -> Kopioi tiedot. Palautus: liitä teksti kenttään, paina Palauta ja vahvista.
+- Tehdasnollaus (Asetukset, pidä painiketta 10 s) poistaa tämän sovelluksen tiedot ja tallennetut kartat.
+
+KARTTA
+- Kartta näyttää MML:n maastokartan. Tarvitset ilmaisen MML API-avaimen: https://www.maanmittauslaitos.fi/en/node/13473
+  -> syötä avain Kartta -> ⚙.
+- Tallenna alueet etukäteen verkossa: Kartta -> ⚙ -> "Tallenna näkyvä alue". Maastossa lentotila päälle: tallennetut kartat
+  toimivat ilman verkkoa. Tarkista lentotilassa, että kartta näkyy.
+- Kartan keskellä oleva piste näyttää paikan, jonka koordinaatti lukee kartan vasemmassa alakulmassa.
+- Kartan alareunassa on kaistale, jossa näkyy viestilokin otsikko. Napauta sitä: loki tulee näkyviin. Napauta uudelleen:
+  palaat karttaan.
+
+VIESTINTÄ
+- Viestintä-välilehti: yksi yhteinen viestiloki. "+ Lisää merkintä" tekee uuden rivin. Sarakkeet:
+  1. Aika ja päivä: tulevat puhelimen kellosta sillä hetkellä, kun merkintä lisätään. Niitä ei voi muokata.
+  2. Tapahtuma: vapaa teksti. Kenttä kasvaa tekstin mukana.
+  3. Laji: pudotusvalikko radio / viesti / lähetti / havainto.
+- Sama loki on myös jokaisen sivun lopussa (Kartta, PP, TJ, Kolmio): siellä näkyvät kolme uusinta merkintää, "Näytä aiemmat
+  merkinnät" näyttää loput, ja "+ Lisää merkintä" lisää merkinnän suoraan lokiin. Merkinnän voi siis tehdä miltä sivulta
+  tahansa. Merkinnät tallentuvat heti (enintään 2000).
+- KOPIOINTI SIGNALIIN: "Kopioi kaikki" vie koko lokin tekstinä leikepöydälle. Avaa Signal, paina viestikenttää pitkään ja
+  valitse Liitä. Jokainen merkintä on omalla rivillään muodossa "4.12.2026 20.31 radio: teksti". Tyhjät rivit jätetään pois.
+  "Jaa kaikki" avaa puhelimen jakovalikon, josta voi valita suoraan Signalin.
+- Vain osa merkinnöistä: napauta rivin aikaa, jolloin rivi tulee valituksi (ajan vasemmalle tulee viiva). Painikkeissa lukee
+  silloin "Kopioi (2)", "Jaa (2)" ja "Poista (2)", ja ne koskevat vain valittuja rivejä. Napauta aikaa uudelleen poistaaksesi
+  valinnan.
+- Jos kopiointi leikepöydälle ei jostain syystä onnistu, sovellus näyttää tekstin kentässä: paina tekstiä pitkään ja
+  valitse Kopioi.
+- "Poista viimeisin" poistaa viimeisimmän merkinnän (valinnan kanssa valitut). Tekstiä sisältävän merkinnän poisto vahvistetaan
+  toisella painalluksella. Koko lokin voi tyhjentää Viestintä-välilehdeltä ("Tyhjennä loki", vahvistus).
+- Viestiloki tulee varmuuskopioon.
+
+YÖTILA JA SYÖTTÖ
+- YÖ-painike vaihtaa punaiseen yötilaan. Puhelimen omaa näppäimistöä ja valintalistaa ei voi värittää, joten yötilassa
+  sovellus näyttää omansa. Asetus: Asetukset -> "Näppäimistö ja valintalistat". Tekstinäppäimistön alarivin
+  näppäimistökuvake vaihtaa kentän puhelimen näppäimistölle.
+- Lukukentät avautuvat tyhjinä: kirjoita uusi arvo suoraan. Entinen arvo näkyy himmeänä ja jää voimaan, jos et kirjoita mitään.
+- Lukko-painike lukitsee näytön (avaus: pidä sormea 3 s).
+
+PÄIVITYS
+- Lataa repositorioon uudet tiedostot samoilla nimillä ja avaa sovellus verkossa. Kun alareunaan tulee ilmoitus
+  "Uusi versio ladattu – päivitä napauttamalla", napauta sitä.
+  Asetukset-sivun alareunassa pitää lukea "TA-laskin V1 · versio 1.1".
