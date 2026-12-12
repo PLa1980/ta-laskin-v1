@@ -1,6 +1,6 @@
 TA-laskin V1 (offline-verkkosovellus) – asennus iPhoneen
 
-Sivut: Kartta, PP, TJ, Kolmio, Viestintä ja Asetukset. Sovellus avautuu Kartta-sivulle.
+Sivut: Kartta, PP, TJ, Kolmio ja Viestintä. Asetukset avautuvat oikean yläkulman painikkeesta. Sovellus avautuu Kartta-sivulle.
 Sovellus ei käytä verkkoa laskennassa. Verkkoyhteys tarvitaan asennuksessa ja karttojen tallennuksessa.
 
 ASENNUS
@@ -14,7 +14,7 @@ Repositorioon kuuluvat tiedostot: index.html, sw.js, manifest.webmanifest, icon-
 TIEDOT
 - Tiedot (paikkapisteet, sijainnit, TA-kolmion arvot, kartan alue, viestiloki ja asetukset) tallentuvat vain tähän puhelimeen ja
   vain tähän sovellukseen. Sovelluksella on myös omat tallennetut kartat ja oma MML API-avain.
-- Varmuuskopio: Asetukset -> Varmuuskopio -> Kopioi tiedot. Palautus: liitä teksti kenttään, paina Palauta ja vahvista.
+- Varmuuskopio: Asetukset (oikean yläkulman painike) -> Varmuuskopio -> Kopioi tiedot. Palautus: liitä teksti kenttään, paina Palauta ja vahvista.
 - Tehdasnollaus (Asetukset, pidä painiketta 10 s) poistaa tämän sovelluksen tiedot ja tallennetut kartat.
 
 KARTTA
@@ -30,7 +30,8 @@ VIESTINTÄ
 - Viestintä-välilehti: yksi yhteinen viestiloki. "+ Lisää merkintä" tekee uuden rivin. Sarakkeet:
   1. Aika ja päivä: tulevat puhelimen kellosta sillä hetkellä, kun merkintä lisätään. Niitä ei voi muokata.
   2. Tapahtuma: vapaa teksti. Kenttä kasvaa tekstin mukana.
-  3. Laji: pudotusvalikko radio / viesti / lähetti / havainto.
+  3. Laji: pudotusvalikko radio / viesti / havainto. Aiemmin lähetti-lajilla tehdyt merkinnät säilyvät ennallaan: niiden
+     valikossa ja kopiossa lukee edelleen lähetti, kunnes lajin vaihtaa.
 - Sama loki on myös jokaisen sivun lopussa (Kartta, PP, TJ, Kolmio): siellä näkyvät kolme uusinta merkintää, "Näytä aiemmat
   merkinnät" näyttää loput, ja "+ Lisää merkintä" lisää merkinnän suoraan lokiin. Merkinnän voi siis tehdä miltä sivulta
   tahansa. Merkinnät tallentuvat heti (enintään 2000).
@@ -46,14 +47,27 @@ VIESTINTÄ
   toisella painalluksella. Koko lokin voi tyhjentää Viestintä-välilehdeltä ("Tyhjennä loki", vahvistus).
 - Viestiloki tulee varmuuskopioon.
 
+OMA SIJAINTI PUHELIMESTA
+- TJ-sivulla Oma sijainti -kentän alla on painike "Käytä puhelimen sijaintia". Se hakee puhelimen sen hetkisen sijainnin ja
+  kirjoittaa sen omaksi sijainniksi KP34-ruudukon MGRS-koordinaattina (1 m) samaan kenttään, johon sijainnin voi myös kirjoittaa
+  käsin. Sovellus näyttää haun kellonajan ja puhelimen ilmoittaman tarkkuuden. Jos tarkkuus on heikompi kuin ±50 m, viesti on
+  punainen. Jos kentässä oli jo toinen sijainti, "Palauta edellinen" palauttaa sen.
+- Huom: GPS-häirintä muuttaa sijaintia. Puhelin ei välttämättä huomaa häirintää, ja väärä sijainti voi näyttää tarkalta.
+  Tarkista sijainti kartalta (oma sijainti näkyy kartalla kolmiona).
+- Ensimmäisellä kerralla puhelin kysyy luvan sijainnin käyttöön. Jos lupa on estetty, salli se puhelimen asetuksista:
+  Tietosuoja ja turvallisuus -> Sijaintipalvelut -> Safari-verkkosivustot. Sijainti haetaan vain painiketta painettaessa,
+  eikä sitä tallenneta muualle kuin Oma sijainti -kenttään. Paikannus ei tarvitse verkkoyhteyttä, mutta ilman verkkoa
+  ensimmäinen paikannus voi kestää pidempään.
+
 YÖTILA JA SYÖTTÖ
 - YÖ-painike vaihtaa punaiseen yötilaan. Puhelimen omaa näppäimistöä ja valintalistaa ei voi värittää, joten yötilassa
   sovellus näyttää omansa. Asetus: Asetukset -> "Näppäimistö ja valintalistat". Tekstinäppäimistön alarivin
   näppäimistökuvake vaihtaa kentän puhelimen näppäimistölle.
 - Lukukentät avautuvat tyhjinä: kirjoita uusi arvo suoraan. Entinen arvo näkyy himmeänä ja jää voimaan, jos et kirjoita mitään.
-- Lukko-painike lukitsee näytön (avaus: pidä sormea 3 s).
+- Asetukset-painike on oikeassa yläkulmassa YÖ-painikkeen vieressä. Asetukset-sivulla painike näkyy korostettuna:
+  napauta sitä uudelleen palataksesi sivulle, jolta tulit.
 
 PÄIVITYS
 - Lataa repositorioon uudet tiedostot samoilla nimillä ja avaa sovellus verkossa. Kun alareunaan tulee ilmoitus
   "Uusi versio ladattu – päivitä napauttamalla", napauta sitä.
-  Asetukset-sivun alareunassa pitää lukea "TA-laskin V1 · versio 1.1".
+  Asetukset-sivun alareunassa pitää lukea "TA-laskin V1 · versio 1.2".

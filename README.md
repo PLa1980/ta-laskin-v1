@@ -1,6 +1,6 @@
 # TA-laskin V1
 
-Offline-verkkosovellus iPhoneen. Sivut: Kartta, PP, TJ, Kolmio, Viestintä ja Asetukset.
+Offline-verkkosovellus iPhoneen. Sivut: Kartta, PP, TJ, Kolmio ja Viestintä. Asetukset avautuvat oikean yläkulman painikkeesta.
 
 Osoite: https://pla1980.github.io/ta-laskin-v1/
 
